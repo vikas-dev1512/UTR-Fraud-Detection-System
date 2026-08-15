@@ -1,127 +1,100 @@
-UTR Fraud Detection System
+# 🔐 UTR Fraud Detection System
 
-A role-based web application for managing, searching, monitoring, and identifying suspicious UTR/payment records within a college payment-verification workflow.
+### Secure Payment Verification & Suspicious Transaction Management Platform
 
-Problem Statement
+A full-stack, role-based web application designed to help college staff manage, search, verify and monitor student payment/UTR records while identifying suspicious or duplicate transactions.
 
-Manual verification of student payment records can lead to duplicate submissions, incorrect UTR details, delayed fraud identification, and difficulty tracking payment status.
+---
 
-The UTR Fraud Detection System provides a centralized platform where authorized college staff can securely manage payment records, search UTRs, verify transaction information, and flag suspicious transactions.
+## 🎯 Problem Statement
 
-Main Features
-JWT-based authentication
-Role-based access control
-Teacher and administrator dashboards
-Branch-based teacher access
-Payment/UTR entry
-UTR search and complete transaction details
-Duplicate UTR detection
-Fraud marking and correction workflow
-Real-time payment status updates
-Payment filtering and statistics
-CSV export
-Responsive dashboard interface
-Toast notifications and interactive UI feedback
-Tech Stack
-Frontend
-React.js
-React Router
-Axios
-Tailwind CSS
-Framer Motion
-Recharts
-STOMP / SockJS
-React Hot Toast
-PapaParse
-FileSaver
-Backend
-Java
-Spring Boot
-Spring Data JPA
-Spring Security
-JWT authentication
-WebSocket / STOMP
-Maven
-Database
-MySQL
+Manual verification of student payment records can lead to:
 
-System Architecture
-                 ┌──────────────────────┐
-                 │      React UI        │
-                 │  Teacher / Admin     │
-                 └──────────┬───────────┘
-                            │
-                         Axios
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │    Spring Boot API   │
-                 │                      │
-                 │ Authentication       │
-                 │ Authorization        │
-                 │ Payment APIs         │
-                 │ Fraud Workflow       │
-                 └──────────┬───────────┘
-                            │
-                         JPA / Hibernate
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │       MySQL          │
-                 │    UTR Database      │
-                 └──────────────────────┘
+- Duplicate UTR submissions
+- Incorrect payment details
+- Difficult transaction tracking
+- Delayed identification of suspicious records
+- Unauthorized access to payment information
+- Lack of centralized payment monitoring
 
-                 WebSocket / STOMP
-                         │
-                         ▼
-                Real-time UI Updates
+The **UTR Fraud Detection System** provides a centralized platform where authorized college staff can manage payment records, search transactions and handle suspicious payment cases through a controlled workflow.
 
-                User Roles and Permissions
-SUPER_ADMIN
-Highest-level administrative access
-Administrative management and monitoring
-ADMIN
-View payment records
-Search transactions
-Monitor payment status
-Handle fraud correction/update workflow
-View administrative statistics
-TEACHER
-Access teacher dashboard
-Enter payment information
-Search UTR records
-View transaction details
-Work with records belonging to the teacher's assigned branch
-Flag suspicious transactions as fraud
-Authentication and Authorization
+---
 
-The application uses JWT-based authentication.
+## ✨ Key Features
 
-After successful login, the authenticated user's role and relevant branch information are used to control access to application functionality.
+### 🔐 Authentication & Security
+- JWT-based authentication
+- Role-based access control
+- Protected backend APIs
+- Role-specific dashboard access
+- Branch-based teacher access
 
-Protected backend APIs require an authentication token.
+### 💳 Payment & UTR Management
+- Payment / UTR entry
+- UTR search
+- Complete transaction detail viewing
+- Duplicate UTR detection
+- Payment status management
+- Payment filtering and statistics
+- CSV export
 
-Role-based access prevents unauthorized users from accessing administrative functionality.
+### 🚨 Fraud Management
+- Suspicious transaction identification
+- Fraud marking workflow
+- Administrative review
+- Fraud correction / resolution workflow
 
-Fraud Detection Workflow
+### ⚡ Real-Time Updates
+- WebSocket communication
+- STOMP messaging
+- Real-time payment status updates
+- Live UI feedback
 
-Payment / UTR Entry
-        ↓
-Duplicate UTR Check
-        ↓
-Transaction Stored
-        ↓
-Teacher / Admin Searches UTR
-        ↓
-Transaction Details Displayed
-        ↓
-Suspicious Record?
-      /     \
-    YES      NO
-     ↓        ↓
-Mark Fraud   SAFE
-     ↓
-Admin Review
-     ↓
-Correction / Resolution   
+### 🖥️ Dashboard
+- Teacher dashboard
+- Admin dashboard
+- Super Admin access
+- Responsive interface
+- Toast notifications
+- Interactive transaction monitoring
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                    ┌──────────────────────────┐
+                    │       React Frontend     │
+                    │                          │
+                    │ Teacher / Admin /        │
+                    │ Super Admin Dashboards   │
+                    └────────────┬─────────────┘
+                                 │
+                           REST / Axios
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │      Spring Boot API     │
+                    │                          │
+                    │ Authentication           │
+                    │ Authorization            │
+                    │ Payment APIs             │
+                    │ Fraud Workflow           │
+                    └────────────┬─────────────┘
+                                 │
+                           JPA / Hibernate
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │          MySQL           │
+                    │      UTR / Payment DB    │
+                    └──────────────────────────┘
+
+              WebSocket / STOMP
+                       │
+                       ▼
+               Real-Time UI Updates
+
+
 
